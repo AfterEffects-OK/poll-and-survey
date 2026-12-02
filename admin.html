@@ -1775,7 +1775,7 @@
                   id="restoreAdminNameInput"
                   type="text"
                   placeholder="例: 山田太郎_配信アカウント"
-                  autocomplete="off"
+                  autocomplete="one-time-code"
                   onkeydown="handleRestorePairKeyDown(event)"
                 />
               </div>
@@ -1785,7 +1785,7 @@
                   id="restoreAdminMemoInput"
                   type="text"
                   placeholder="例: メイン配信用 / contact@example.com"
-                  autocomplete="off"
+                  autocomplete="one-time-code"
                   onkeydown="handleRestorePairKeyDown(event)"
                 />
               </div>
@@ -3163,7 +3163,7 @@
       if (!modal) return;
       updateModalAdminHeader();
       renderAdminAccountsTable();
-      renderRestoreCandidates([]);
+      clearRestoreAdminInputs(); // ← ここで復元用の入力欄・候補一覧・ステータスメッセージを初期化
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
       fetchRegisteredAdmins(false);
