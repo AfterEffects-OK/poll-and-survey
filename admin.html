@@ -57,7 +57,7 @@
       font-weight: 800;
       color: #ffffff;
     }
-    
+
     .header-title-icon {
       width: 24px;
       height: 24px;
@@ -243,8 +243,8 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      flex: 0 1 270px;
-      min-width: 190px;
+      flex: 0 1 290px;
+      min-width: 210px;
     }
 
     .room-history-caption {
@@ -475,44 +475,44 @@
       --bar-track: #1e293b;
       --bar-fill: #38bdf8;
       --metric-color: #fde047;
-    
+
       background: var(--card-bg);
       border: 2px solid var(--card-border);
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
-    
+
     .live-card .card-header {
       border-bottom-color: var(--box-border);
     }
-    
+
     .live-card .card-title {
       color: var(--card-title);
     }
-    
+
     .live-card .live-metrics {
       color: var(--metric-color);
     }
-    
+
     .live-card .live-question-box {
       background: var(--box-bg);
       border-color: var(--box-border);
     }
-    
+
     .live-card .live-q-meta {
       color: var(--text-sub);
     }
-    
+
     .live-card .live-q-title {
       color: var(--text-main);
     }
-    
+
     /* 統合後のリアルタイム集計セクション */
     .live-results-divider {
       margin: 14px 0 12px;
       border: 0;
       border-top: 1px solid var(--box-border);
     }
-    
+
     .live-results-header {
       display: flex;
       align-items: center;
@@ -520,32 +520,32 @@
       gap: 8px;
       margin-bottom: 10px;
     }
-    
+
     .live-results-subtitle {
       margin: 0;
       font-size: 14px;
       font-weight: 800;
       color: var(--card-title);
     }
-    
+
     .live-card .result-item {
       background: var(--box-bg);
       border-color: var(--box-border);
       color: var(--text-main);
     }
-    
+
     .live-card .result-num {
       color: var(--accent);
     }
-    
+
     .live-card .bar-track {
       background: var(--bar-track);
     }
-    
+
     .live-card .bar-fill {
       background: var(--bar-fill);
     }
-    
+
     /* 7種類のテーマ別カラー */
     .live-card[data-theme="dark"] {
       --card-bg: #172236;
@@ -554,7 +554,7 @@
       --accent: #38bdf8;
       --bar-fill: #38bdf8;
     }
-    
+
     .live-card[data-theme="yellow"] {
       --card-bg: #26200b;
       --card-border: #facc15;
@@ -565,7 +565,7 @@
       --accent: #facc15;
       --bar-fill: #facc15;
     }
-    
+
     .live-card[data-theme="neon"] {
       --card-bg: #1f102b;
       --card-border: #ec4899;
@@ -576,7 +576,7 @@
       --accent: #22d3ee;
       --bar-fill: linear-gradient(90deg, #ec4899, #22d3ee);
     }
-    
+
     .live-card[data-theme="pop"] {
       --card-bg: #eff6ff;
       --card-border: #2563eb;
@@ -590,7 +590,7 @@
       --bar-fill: #2563eb;
       --metric-color: #d97706;
     }
-    
+
     .live-card[data-theme="cyber"] {
       --card-bg: #07221b;
       --card-border: #10b981;
@@ -601,7 +601,7 @@
       --accent: #10b981;
       --bar-fill: #10b981;
     }
-    
+
     .live-card[data-theme="sakura"] {
       --card-bg: #2b141c;
       --card-border: #fb7185;
@@ -612,7 +612,7 @@
       --accent: #fb7185;
       --bar-fill: #fb7185;
     }
-    
+
     .live-card[data-theme="broadcast"] {
       --card-bg: #1c1117;
       --card-border: #ef4444;
@@ -1630,16 +1630,16 @@
     <header class="header-bar">
       <div class="header-left">
         <h1 class="header-title">
-            <span>配信</span>
-            <img
-              src="https://raw.githubusercontent.com/AfterEffects-OK/poll-and-survey/main/OBS_poll_icon.png"
-              alt=""
-              class="header-title-icon"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
-            />
-            <span style="display: none;">投</span>
-            <span>票・クイズ 管理パネル</span>
-          </h1>
+          <span>配信</span>
+          <img
+            src="https://raw.githubusercontent.com/AfterEffects-OK/poll-and-survey/main/OBS_poll_icon.png"
+            alt=""
+            class="header-title-icon"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+          />
+          <span style="display: none;">投</span>
+          <span>票・クイズ 管理パネル</span>
+        </h1>
         <span id="contextBadge" class="context-pill">admin: default / room: default</span>
       </div>
       <div class="header-actions">
@@ -1691,6 +1691,7 @@
         <select id="roomHistorySelect" aria-label="過去の配信ルーム履歴" onchange="handleRoomHistorySelectChange(event)">
           <option value="">履歴から選択</option>
         </select>
+        <button type="button" id="refreshRoomHistoryBtn" class="btn btn-gray btn-sm" onclick="fetchRoomHistoryFromServer(true)" title="GASからroom履歴を再取得">更新</button>
       </div>
     </section>
 
@@ -1875,16 +1876,16 @@
               <span id="liveStatusBadge" class="state-pill waiting">待機中</span>
               <span id="liveVotesLabel" class="live-metrics">総票数: 0 票</span>
             </div>
-        
+
             <div class="live-question-box">
               <div id="liveQuestionMeta" class="live-q-meta">出題中の質問</div>
               <div id="liveQuestionLabel" class="live-q-title">読み込み中...</div>
             </div>
-        
+
             <div id="compactResultNotice" class="compact-state-notice" role="status" aria-live="polite"></div>
-        
+
             <hr class="live-results-divider" />
-        
+
             <div class="live-results-header">
               <h3 class="live-results-subtitle">リアルタイム集計結果</h3>
               <button type="button" class="btn btn-red" style="padding:6px 12px;font-size:12.5px;" onclick="clearCurrentVotes('live')">票をリセット</button>
@@ -2446,6 +2447,7 @@
     // ポーリング・リクエスト削減用の実行状態管理
     let isLoadingAll = false;
     let isFetchingLogs = false;
+    let isFetchingRooms = false;
     let pollTimerId = null;
 
     function isFieldLockedByActivePatch(fieldName) {
@@ -2808,30 +2810,142 @@
       } catch (e) {}
     }
 
-    function syncRoomNamesFromServer(roomsList, fallbackRoomId, fallbackRoomName) {
+    function sanitizeRoomToken(raw) {
+      return String(raw || '').trim().replace(/[^a-zA-Z0-9_@-]/g, '');
+    }
+
+    function mergeRoomIdsIntoHistory(incomingIds, options = {}) {
+      const { preferIncoming = true } = options;
+      const cleanedIncoming = (Array.isArray(incomingIds) ? incomingIds : [])
+        .map(sanitizeRoomToken)
+        .filter(Boolean);
+
+      const existing = getRecentRooms();
+      const currentSafe = normalizeRoomId(ROOM_ID);
+      const baseList = preferIncoming
+        ? [currentSafe, ...cleanedIncoming, ...existing]
+        : [currentSafe, ...existing, ...cleanedIncoming];
+
+      const merged = [];
+      const seen = new Set();
+      baseList.forEach((id) => {
+        if (!id || seen.has(id)) return;
+        if (isDefaultAdmin() && id !== DEFAULT_ROOM) return;
+        seen.add(id);
+        merged.push(id);
+      });
+
+      const capped = merged.slice(0, 30);
+      try {
+        localStorage.setItem(ROOM_HISTORY_KEY, JSON.stringify(capped));
+      } catch (e) {}
+      return capped;
+    }
+
+    function syncRoomNamesFromServer(roomsList, fallbackRoomId, fallbackRoomName, options = {}) {
+      const { preferIncomingOrder = true } = options;
       roomNameMap = { ...loadCachedRoomNames(), ...roomNameMap };
+
+      const serverRoomIds = [];
       if (Array.isArray(roomsList)) {
         roomsList.forEach(item => {
-          if (!item || !item.roomId) return;
-          const rId = String(item.roomId).trim();
+          if (!item) return;
+          if (typeof item === 'string') {
+            const rId = sanitizeRoomToken(item);
+            if (rId) serverRoomIds.push(rId);
+            return;
+          }
+          const rId = sanitizeRoomToken(item.roomId || item.room_id || item.id || '');
+          if (!rId) return;
+          serverRoomIds.push(rId);
+
           const rName = String(item.roomName || item.room_name || '').trim();
-          if (rId && rName) {
+          if (rName) {
             roomNameMap[rId] = rName;
           }
         });
       }
-      const fId = String(fallbackRoomId || ROOM_ID || '').trim();
+
+      const fId = sanitizeRoomToken(fallbackRoomId || ROOM_ID || '');
       const fName = String(fallbackRoomName || '').trim();
       if (fId && fName) {
         roomNameMap[fId] = fName;
       }
+
       saveCachedRoomNames();
+
       if (ROOM_ID in roomNameMap) {
         currentRoomName = roomNameMap[ROOM_ID] || '';
       }
+
+      if (serverRoomIds.length > 0 || fId) {
+        mergeRoomIdsIntoHistory(fId ? [fId, ...serverRoomIds] : serverRoomIds, {
+          preferIncoming: preferIncomingOrder
+        });
+      }
+
       renderRoomNameInput(false);
       renderContextBadge();
       renderRoomHistoryChips();
+    }
+
+    // GAS（doGet action=list_rooms）から現在の adminId に紐づく room 履歴を取得
+    async function fetchRoomHistoryFromServer(showFeedback = false) {
+      enforceRoomRuleForAdmin();
+      if (isFetchingRooms) return;
+
+      const targetAdminAtStart = ADMIN_ID;
+      const targetRoomAtStart = ROOM_ID;
+      const btn = document.getElementById('refreshRoomHistoryBtn');
+
+      isFetchingRooms = true;
+      if (btn) btn.disabled = true;
+
+      try {
+        const res = await callGasGet({
+          action: 'list_rooms',
+          adminId: targetAdminAtStart,
+          roomId: targetRoomAtStart
+        });
+
+        if (targetAdminAtStart !== ADMIN_ID) return;
+
+        if (!res || res.ok === false) {
+          renderRoomHistoryChips();
+          if (showFeedback) {
+            setLog((res && res.error) || `[admin: ${ADMIN_ID}] room履歴の取得に失敗しました。`);
+          }
+          return;
+        }
+
+        const rawRooms = Array.isArray(res.rooms) ? res.rooms : [];
+        const matchedRooms = rawRooms.filter(item => {
+          if (!item || typeof item !== 'object') return false;
+          const itemAdmin = sanitizeRoomToken(item.adminId || item.admin_id || '');
+          const itemRoom = sanitizeRoomToken(item.roomId || item.room_id || '');
+          return !itemAdmin || itemAdmin === targetAdminAtStart || itemRoom === DEFAULT_ROOM;
+        });
+
+        syncRoomNamesFromServer(
+          matchedRooms,
+          res.roomId || targetRoomAtStart,
+          res.roomName || '',
+          { preferIncomingOrder: true }
+        );
+
+        if (showFeedback) {
+          setLog(`[admin: ${ADMIN_ID}] GASからroom履歴（${matchedRooms.length}件）を取得しました。`);
+        }
+      } catch (e) {
+        console.error('fetchRoomHistoryFromServer error:', e);
+        renderRoomHistoryChips();
+        if (showFeedback) {
+          setLog(`[admin: ${ADMIN_ID}] room履歴の取得中に通信エラーが発生しました。`);
+        }
+      } finally {
+        isFetchingRooms = false;
+        if (btn) btn.disabled = false;
+      }
     }
 
     function renderRoomNameInput(forceOverwrite = false) {
@@ -2870,6 +2984,7 @@
         delete roomNameMap[ROOM_ID];
       }
       saveCachedRoomNames();
+      mergeRoomIdsIntoHistory([ROOM_ID], { preferIncoming: true });
       isRoomNameDirty = false;
       renderContextBadge();
       renderRoomHistoryChips();
@@ -2892,11 +3007,12 @@
           }
           saveCachedRoomNames();
           if (Array.isArray(res.rooms)) {
-            syncRoomNamesFromServer(res.rooms, ROOM_ID, currentRoomName);
+            syncRoomNamesFromServer(res.rooms, ROOM_ID, currentRoomName, { preferIncomingOrder: true });
+          } else {
+            renderRoomNameInput(true);
+            renderContextBadge();
+            renderRoomHistoryChips();
           }
-          renderRoomNameInput(true);
-          renderContextBadge();
-          renderRoomHistoryChips();
           setLog(res.message || `[room: ${ROOM_ID}] 配信名「${currentRoomName || '（未設定）'}」を保存しました。`);
           await loadAll({ force: true });
         } else {
@@ -3030,9 +3146,7 @@
     }
 
     function enforceRoomRuleForAdmin() {
-      const cleanedRoom = String(ROOM_ID || '')
-        .trim()
-        .replace(/[^a-zA-Z0-9_@-]/g, '') || DEFAULT_ROOM;
+      const cleanedRoom = sanitizeRoomToken(ROOM_ID) || DEFAULT_ROOM;
       ROOM_ID = isDefaultAdmin() ? DEFAULT_ROOM : cleanedRoom;
 
       const locked = isDefaultAdmin();
@@ -3055,9 +3169,7 @@
     }
 
     function normalizeAdminId(raw) {
-      const cleaned = String(raw || '')
-        .trim()
-        .replace(/[^a-zA-Z0-9_@-]/g, '');
+      const cleaned = sanitizeRoomToken(raw);
       return cleaned || DEFAULT_ADMIN;
     }
 
@@ -3193,7 +3305,11 @@
       updateQuestionEditorLockState();
       const roomSuffix = isDefaultAdmin() ? '（roomはdefault固定）' : '';
       setLog(`${announcePrefix}admin「${ADMIN_ID}」を呼び出しました。${roomSuffix}`);
-      await Promise.all([loadAll({ force: true }), fetchVoteLogs(false)]);
+      await Promise.all([
+        loadAll({ force: true }),
+        fetchVoteLogs(false),
+        fetchRoomHistoryFromServer(false)
+      ]);
     }
 
     async function fetchRegisteredAdmins(showFeedback = false) {
@@ -3500,9 +3616,7 @@
       if (isDefaultAdmin()) {
         return DEFAULT_ROOM;
       }
-      const cleaned = String(raw || '')
-        .trim()
-        .replace(/[^a-zA-Z0-9_@-]/g, '');
+      const cleaned = sanitizeRoomToken(raw);
       return cleaned || DEFAULT_ROOM;
     }
 
@@ -3535,7 +3649,7 @@
         const raw = localStorage.getItem(ROOM_HISTORY_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
         return Array.isArray(parsed)
-          ? parsed.map(r => String(r || '').trim().replace(/[^a-zA-Z0-9_@-]/g, '')).filter(Boolean)
+          ? parsed.map(sanitizeRoomToken).filter(Boolean)
           : [];
       } catch (e) {
         return [];
@@ -3544,15 +3658,13 @@
 
     function rememberRoom(roomId) {
       const safe = normalizeRoomId(roomId);
-      const list = [safe, ...getRecentRooms().filter(r => r !== safe)].slice(0, 12);
-      try {
-        localStorage.setItem(ROOM_HISTORY_KEY, JSON.stringify(list));
-      } catch (e) {}
+      const list = mergeRoomIdsIntoHistory([safe], { preferIncoming: true });
       renderRoomHistoryChips();
+      return list;
     }
 
     function handleRoomHistorySelectChange(event) {
-      const selectedRoom = String(event?.target?.value || '').trim();
+      const selectedRoom = sanitizeRoomToken(event?.target?.value || '');
       if (!selectedRoom) return;
       switchRoom(selectedRoom);
     }
@@ -3612,7 +3724,11 @@
       renderContextBadge();
       rememberRoom(ROOM_ID);
       setLog(`配信「${ROOM_ID}」に切り替えました。`);
-      await Promise.all([loadAll({ force: true }), fetchVoteLogs(false)]);
+      await Promise.all([
+        loadAll({ force: true }),
+        fetchVoteLogs(false),
+        fetchRoomHistoryFromServer(false)
+      ]);
     }
 
     function handleRoomSwitchSubmit(event) {
@@ -3863,18 +3979,18 @@
     function syncLiveMonitorCardTheme(themeKey) {
       const card = document.getElementById('liveMonitorCard');
       if (!card) return;
-    
+
       const isValid = typeof THEME_OPTIONS !== 'undefined' && Array.isArray(THEME_OPTIONS)
         ? THEME_OPTIONS.some(item => item.key === themeKey)
         : true;
       const nextTheme = isValid ? themeKey : 'dark';
       card.setAttribute('data-theme', nextTheme);
     }
-    
+
     function renderThemeChips() {
       const grid = document.getElementById('themeChipGrid');
       if (!grid) return;
-    
+
       grid.innerHTML = '';
       THEME_OPTIONS.forEach(item => {
         const btn = document.createElement('button');
@@ -3882,22 +3998,22 @@
         btn.className = 'theme-chip' + (selectedTheme === item.key ? ' is-active' : '');
         btn.style.setProperty('--chip-color', item.color);
         btn.setAttribute('aria-pressed', String(selectedTheme === item.key));
-    
+
         const dot = document.createElement('span');
         dot.className = 'chip-dot';
-    
+
         const txt = document.createElement('span');
         txt.textContent = item.label;
-    
+
         btn.appendChild(dot);
         btn.appendChild(txt);
         btn.onclick = () => selectThemeChip(item.key);
         grid.appendChild(btn);
       });
-    
+
       syncLiveMonitorCardTheme(selectedTheme);
     }
-    
+
     function selectThemeChip(themeKey) {
       selectedTheme = themeKey;
       isObsAppearanceDirty = true;
@@ -4065,7 +4181,7 @@
       const sizeKey = (data.state && data.state.size) || currentState.size || selectedSize;
       const themeVal = (data.state && data.state.theme) || currentState.theme || selectedTheme;
       const isQuiz = Boolean(data.question && data.question.type === 'quiz');
-    
+
       syncLiveCardTheme(themeVal);
 
       if (syncBadge) {
@@ -4085,10 +4201,10 @@
         if (metaEl) {
           const typeText = data.question.type === 'quiz' ? 'クイズ' : 'アンケート';
           const sizeText = SIZE_LABELS[sizeKey] || '通常';
-          const themeVal = (data.state && data.state.theme) || currentState.theme || selectedTheme;
-          const posVal = (data.state && data.state.position) || currentState.position || selectedPosition;
+          const themeValNow = (data.state && data.state.theme) || currentState.theme || selectedTheme;
+          const posValNow = (data.state && data.state.position) || currentState.position || selectedPosition;
           const roomLabel = currentRoomName ? `${ROOM_ID} (${currentRoomName})` : ROOM_ID;
-          metaEl.textContent = `[room: ${roomLabel}] 出題中 [${data.question.id} / ${typeText}] ・ テーマ: ${themeVal} ・ 位置: ${posVal} ・ サイズ: ${sizeText}`;
+          metaEl.textContent = `[room: ${roomLabel}] 出題中 [${data.question.id} / ${typeText}] ・ テーマ: ${themeValNow} ・ 位置: ${posValNow} ・ サイズ: ${sizeText}`;
         }
         if (qLabel) {
           qLabel.textContent = data.question.question || '';
@@ -4257,6 +4373,7 @@
 
       loadAll({ force: true });
       fetchVoteLogs(false);
+      fetchRoomHistoryFromServer(false);
       startPollingLoop();
       setInterval(renderAdminCountdown, 200);
     });
@@ -4517,7 +4634,9 @@
         latestTotalVotes = Number(data.totalVotes || 0);
 
         if (Array.isArray(data.rooms) || typeof data.roomName === 'string') {
-          syncRoomNamesFromServer(data.rooms, data.roomId || targetRoomAtStart, data.roomName);
+          syncRoomNamesFromServer(data.rooms, data.roomId || targetRoomAtStart, data.roomName, {
+            preferIncomingOrder: true
+          });
         }
 
         latestQuestions = (data.questions || []).map(q => ({
