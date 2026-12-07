@@ -460,6 +460,168 @@
       box-shadow: 0 0 0 2px #38bdf8;
     }
 
+    /* 統合モニタリングカードのテーマ変数定義 */
+    .live-card {
+      --card-bg: #172236;
+      --card-border: #3b82f6;
+      --card-title: #7dd3fc;
+      --box-bg: #0b101b;
+      --box-border: #334155;
+      --text-main: #ffffff;
+      --text-sub: #93c5fd;
+      --accent: #38bdf8;
+      --bar-track: #1e293b;
+      --bar-fill: #38bdf8;
+      --metric-color: #fde047;
+    
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    
+    .live-card .card-header {
+      border-bottom-color: var(--box-border);
+    }
+    
+    .live-card .card-title {
+      color: var(--card-title);
+    }
+    
+    .live-card .live-metrics {
+      color: var(--metric-color);
+    }
+    
+    .live-card .live-question-box {
+      background: var(--box-bg);
+      border-color: var(--box-border);
+    }
+    
+    .live-card .live-q-meta {
+      color: var(--text-sub);
+    }
+    
+    .live-card .live-q-title {
+      color: var(--text-main);
+    }
+    
+    /* 統合後のリアルタイム集計セクション */
+    .live-results-divider {
+      margin: 14px 0 12px;
+      border: 0;
+      border-top: 1px solid var(--box-border);
+    }
+    
+    .live-results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    
+    .live-results-subtitle {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--card-title);
+    }
+    
+    .live-card .result-item {
+      background: var(--box-bg);
+      border-color: var(--box-border);
+      color: var(--text-main);
+    }
+    
+    .live-card .result-num {
+      color: var(--accent);
+    }
+    
+    .live-card .bar-track {
+      background: var(--bar-track);
+    }
+    
+    .live-card .bar-fill {
+      background: var(--bar-fill);
+    }
+    
+    /* 7種類のテーマ別カラー */
+    .live-card[data-theme="dark"] {
+      --card-bg: #172236;
+      --card-border: #3b82f6;
+      --card-title: #7dd3fc;
+      --accent: #38bdf8;
+      --bar-fill: #38bdf8;
+    }
+    
+    .live-card[data-theme="yellow"] {
+      --card-bg: #26200b;
+      --card-border: #facc15;
+      --card-title: #fde047;
+      --box-bg: #141106;
+      --box-border: #713f12;
+      --text-sub: #fef08a;
+      --accent: #facc15;
+      --bar-fill: #facc15;
+    }
+    
+    .live-card[data-theme="neon"] {
+      --card-bg: #1f102b;
+      --card-border: #ec4899;
+      --card-title: #f472b6;
+      --box-bg: #12081a;
+      --box-border: #701a75;
+      --text-sub: #f9a8d4;
+      --accent: #22d3ee;
+      --bar-fill: linear-gradient(90deg, #ec4899, #22d3ee);
+    }
+    
+    .live-card[data-theme="pop"] {
+      --card-bg: #eff6ff;
+      --card-border: #2563eb;
+      --card-title: #1d4ed8;
+      --box-bg: #ffffff;
+      --box-border: #bfdbfe;
+      --text-main: #0f172a;
+      --text-sub: #2563eb;
+      --accent: #2563eb;
+      --bar-track: #dbeafe;
+      --bar-fill: #2563eb;
+      --metric-color: #d97706;
+    }
+    
+    .live-card[data-theme="cyber"] {
+      --card-bg: #07221b;
+      --card-border: #10b981;
+      --card-title: #34d399;
+      --box-bg: #041410;
+      --box-border: #065f46;
+      --text-sub: #6ee7b7;
+      --accent: #10b981;
+      --bar-fill: #10b981;
+    }
+    
+    .live-card[data-theme="sakura"] {
+      --card-bg: #2b141c;
+      --card-border: #fb7185;
+      --card-title: #fda4af;
+      --box-bg: #1a0b10;
+      --box-border: #881337;
+      --text-sub: #fecdd3;
+      --accent: #fb7185;
+      --bar-fill: #fb7185;
+    }
+    
+    .live-card[data-theme="broadcast"] {
+      --card-bg: #1c1117;
+      --card-border: #ef4444;
+      --card-title: #fca5a5;
+      --box-bg: #0f090c;
+      --box-border: #991b1b;
+      --text-sub: #fecaca;
+      --accent: #ef4444;
+      --bar-fill: #ef4444;
+    }
+
     /* タイマー行 */
     .timer-row {
       display: flex;
@@ -1655,30 +1817,30 @@
         </section>
       </div>
 
-      <!-- 右カラム：現在の状態＋リアルタイム集計＋投票ログ・履歴 -->
+      <!-- 右カラム：現在の状態＋リアルタイム集計（統合カード）＋投票ログ・履歴 -->
       <div class="column-stack monitor-column">
-        <section class="card live-card">
+        <section id="liveMonitorCard" class="card live-card" data-theme="dark">
           <div class="card-header">
-            <h2 class="card-title">現在の配信状態</h2>
+            <h2 class="card-title">現在の配信状態・リアルタイム集計</h2>
             <span id="liveTimerLabel" class="timer-badge"></span>
           </div>
-
+      
           <div class="live-status-row">
             <span id="liveStatusBadge" class="state-pill waiting">待機中</span>
             <span id="liveVotesLabel" class="live-metrics">総票数: 0 票</span>
           </div>
-
+      
           <div class="live-question-box">
             <div id="liveQuestionMeta" class="live-q-meta">出題中の質問</div>
             <div id="liveQuestionLabel" class="live-q-title">読み込み中...</div>
           </div>
-
+      
           <div id="compactResultNotice" class="compact-state-notice" role="status" aria-live="polite"></div>
-        </section>
-
-        <section class="card">
-          <div class="card-header">
-            <h2 class="card-title">リアルタイム集計結果</h2>
+      
+          <hr class="live-results-divider" />
+      
+          <div class="live-results-header">
+            <h3 class="live-results-subtitle">リアルタイム集計結果</h3>
             <button type="button" class="btn btn-red" style="padding:6px 12px;font-size:12.5px;" onclick="clearCurrentVotes('live')">票をリセット</button>
           </div>
           <div id="previewArea">読み込み中...</div>
@@ -2424,6 +2586,13 @@
           }
         }
       })();
+    }
+
+    function syncLiveCardTheme(themeKey) {
+      const card = document.getElementById('liveMonitorCard');
+      if (!card) return;
+      const validKey = THEME_OPTIONS.some(t => t.key === themeKey) ? themeKey : 'dark';
+      card.setAttribute('data-theme', validKey);
     }
 
     function markHeaderImageDirty(dirty) {
@@ -3600,10 +3769,21 @@
       });
     }
 
+    function syncLiveMonitorCardTheme(themeKey) {
+      const card = document.getElementById('liveMonitorCard');
+      if (!card) return;
+    
+      const isValid = typeof THEME_OPTIONS !== 'undefined' && Array.isArray(THEME_OPTIONS)
+        ? THEME_OPTIONS.some(item => item.key === themeKey)
+        : true;
+      const nextTheme = isValid ? themeKey : 'dark';
+      card.setAttribute('data-theme', nextTheme);
+    }
+    
     function renderThemeChips() {
       const grid = document.getElementById('themeChipGrid');
       if (!grid) return;
-
+    
       grid.innerHTML = '';
       THEME_OPTIONS.forEach(item => {
         const btn = document.createElement('button');
@@ -3611,24 +3791,27 @@
         btn.className = 'theme-chip' + (selectedTheme === item.key ? ' is-active' : '');
         btn.style.setProperty('--chip-color', item.color);
         btn.setAttribute('aria-pressed', String(selectedTheme === item.key));
-
+    
         const dot = document.createElement('span');
         dot.className = 'chip-dot';
-
+    
         const txt = document.createElement('span');
         txt.textContent = item.label;
-
+    
         btn.appendChild(dot);
         btn.appendChild(txt);
         btn.onclick = () => selectThemeChip(item.key);
         grid.appendChild(btn);
       });
+    
+      syncLiveMonitorCardTheme(selectedTheme);
     }
-
+    
     function selectThemeChip(themeKey) {
       selectedTheme = themeKey;
       isObsAppearanceDirty = true;
       renderThemeChips();
+      syncLiveMonitorCardTheme(selectedTheme);
       applyObsAppearance();
     }
 
@@ -3789,7 +3972,10 @@
       const { syncBadge = true } = options;
       const st = (data.state && data.state.status) || 'WAITING';
       const sizeKey = (data.state && data.state.size) || currentState.size || selectedSize;
+      const themeVal = (data.state && data.state.theme) || currentState.theme || selectedTheme;
       const isQuiz = Boolean(data.question && data.question.type === 'quiz');
+    
+      syncLiveCardTheme(themeVal);
 
       if (syncBadge) {
         renderStatusBadgeOnly(st, sizeKey, isQuiz);
