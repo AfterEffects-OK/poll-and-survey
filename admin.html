@@ -326,6 +326,7 @@
       color: #ffffff;
       font-size: 12px;
       font-weight: 800;
+      flex-shrink: 0;
     }
 
     .type-badge {
@@ -336,6 +337,7 @@
       background: #1e3a8a;
       color: #dbeafe;
       border: 1px solid #60a5fa;
+      white-space: nowrap;
     }
     .type-badge.quiz {
       background: #831843;
@@ -1079,8 +1081,8 @@
     button.acc-toggle {
       width: 100%;
       font-family: inherit;
-      background: #141c2b;
-      color: #7dd3fc;
+      background: transparent;
+      color: inherit;
       border: none;
       padding: 14px 18px;
       font-size: 16px;
@@ -1088,21 +1090,43 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       cursor: pointer;
       text-align: left;
+      touch-action: manipulation;
     }
     button.acc-toggle:hover {
-      background: #1b263b;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .acc-toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .acc-toggle-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
     .acc-body {
       display: none;
       padding: 16px 18px;
       border-top: 1px solid #24334d;
     }
+    .live-card .acc-body {
+      border-top-color: var(--box-border);
+    }
     .acc-card.open .acc-body {
       display: block;
     }
     .acc-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
       transition: transform 0.2s ease;
     }
     .acc-card.open .acc-arrow {
@@ -1674,83 +1698,97 @@
       <!-- 左カラム：配信中操作＋OBS表示設定＋質問編集 -->
       <div class="column-stack">
         <!-- 1. 出題切替＆ステータス・タイマー -->
-        <section class="card">
-          <div class="card-header">
-            <h2 class="card-title"><span class="step-num">1</span>出題・受付ステータス操作</h2>
-            <span id="statusModeTag" class="type-badge">アンケート</span>
-          </div>
+        <section id="controlAccordion" class="card acc-card open">
+          <button type="button" class="acc-toggle" onclick="toggleAccordion('controlAccordion')" aria-expanded="true" aria-controls="controlAccordionPanel">
+            <span class="acc-toggle-left">
+              <span class="step-num">1</span><span>出題・受付ステータス操作</span>
+            </span>
+            <span class="acc-toggle-right">
+              <span id="statusModeTag" class="type-badge">アンケート</span>
+              <span class="acc-arrow">▼</span>
+            </span>
+          </button>
 
-          <div class="field">
-            <label class="lbl" for="questionSelect">出題する質問</label>
-            <div class="inline-select-row">
-              <select id="questionSelect" onchange="onQuestionSelectChange()"></select>
-              <button type="button" class="btn" onclick="applyQuestion()">出題切替</button>
+          <div id="controlAccordionPanel" class="acc-body">
+            <div class="field">
+              <label class="lbl" for="questionSelect">出題する質問</label>
+              <div class="inline-select-row">
+                <select id="questionSelect" onchange="onQuestionSelectChange()"></select>
+                <button type="button" class="btn" onclick="applyQuestion()">出題切替</button>
+              </div>
             </div>
-          </div>
 
-          <div class="field">
-            <span class="lbl">表示・受付ステータス</span>
-            <div id="statusBtnRow" class="status-grid"></div>
-          </div>
-
-          <div class="field">
-            <label class="lbl" for="timerSec">制限時間タイマー</label>
-            <div class="timer-row">
-              <select id="timerSec">
-                <option value="15">15秒</option>
-                <option value="30" selected>30秒</option>
-                <option value="45">45秒</option>
-                <option value="60">60秒</option>
-              </select>
-              <button type="button" id="timedVoteBtn" class="btn btn-green" onclick="startTimedVoting()">タイマー付きで投票開始</button>
-              <span id="adminTimerReadout" class="timer-badge"></span>
+            <div class="field">
+              <span class="lbl">表示・受付ステータス</span>
+              <div id="statusBtnRow" class="status-grid"></div>
             </div>
-          </div>
 
-          <div id="actionLog" class="log-panel">操作結果がここに表示されます。</div>
+            <div class="field">
+              <label class="lbl" for="timerSec">制限時間タイマー</label>
+              <div class="timer-row">
+                <select id="timerSec">
+                  <option value="15">15秒</option>
+                  <option value="30" selected>30秒</option>
+                  <option value="45">45秒</option>
+                  <option value="60">60秒</option>
+                </select>
+                <button type="button" id="timedVoteBtn" class="btn btn-green" onclick="startTimedVoting()">タイマー付きで投票開始</button>
+                <span id="adminTimerReadout" class="timer-badge"></span>
+              </div>
+            </div>
+
+            <div id="actionLog" class="log-panel">操作結果がここに表示されます。</div>
+          </div>
         </section>
 
         <!-- 2. OBS表示設定（テーマ・3×3位置・サイズ） -->
-        <section class="card">
-          <div class="card-header">
-            <h2 class="card-title"><span class="step-num">2</span>OBS表示設定（テーマ・位置・サイズ）</h2>
-          </div>
+        <section id="obsAccordion" class="card acc-card open">
+          <button type="button" class="acc-toggle" onclick="toggleAccordion('obsAccordion')" aria-expanded="true" aria-controls="obsAccordionPanel">
+            <span class="acc-toggle-left">
+              <span class="step-num">2</span><span>OBS表示設定（テーマ・位置・サイズ）</span>
+            </span>
+            <span class="acc-toggle-right">
+              <span class="acc-arrow">▼</span>
+            </span>
+          </button>
 
-          <div class="obs-controls-grid">
-            <div class="obs-sub-box">
-              <span class="lbl">テーマ（OBS＋回答者同期）</span>
-              <div id="themeChipGrid" class="theme-chip-grid" role="group" aria-label="テーマ選択"></div>
-            </div>
+          <div id="obsAccordionPanel" class="acc-body">
+            <div class="obs-controls-grid">
+              <div class="obs-sub-box">
+                <span class="lbl">テーマ（OBS＋回答者同期）</span>
+                <div id="themeChipGrid" class="theme-chip-grid" role="group" aria-label="テーマ選択"></div>
+              </div>
 
-            <div class="obs-sub-box">
-              <span class="lbl">OBS表示位置（3×3配置）</span>
-              <div id="posGrid" class="pos-grid" role="group" aria-label="OBS表示位置"></div>
+              <div class="obs-sub-box">
+                <span class="lbl">OBS表示位置（3×3配置）</span>
+                <div id="posGrid" class="pos-grid" role="group" aria-label="OBS表示位置"></div>
 
-              <hr class="divider" style="margin:10px 0;" />
+                <hr class="divider" style="margin:10px 0;" />
 
-              <span class="lbl">OBS表示サイズ</span>
-              <div id="sizeSwitchRow" class="size-switch-row" role="group" aria-label="OBS表示サイズ">
-                <button type="button" id="sizeBtnCompact" class="size-btn" onclick="selectSizeButton('compact')">コンパクト</button>
-                <button type="button" id="sizeBtnNormal" class="size-btn is-active" onclick="selectSizeButton('normal')">通常サイズ</button>
-                <button type="button" id="sizeBtnLarge" class="size-btn" onclick="selectSizeButton('large')">拡大表示</button>
+                <span class="lbl">OBS表示サイズ</span>
+                <div id="sizeSwitchRow" class="size-switch-row" role="group" aria-label="OBS表示サイズ">
+                  <button type="button" id="sizeBtnCompact" class="size-btn" onclick="selectSizeButton('compact')">コンパクト</button>
+                  <button type="button" id="sizeBtnNormal" class="size-btn is-active" onclick="selectSizeButton('normal')">通常サイズ</button>
+                  <button type="button" id="sizeBtnLarge" class="size-btn" onclick="selectSizeButton('large')">拡大表示</button>
+                </div>
               </div>
             </div>
-          </div>
 
-          <!-- index.html ヘッダ画像設定 -->
-          <div class="obs-sub-box" style="margin-top:14px;">
-            <label class="lbl" for="headerImageUrlInput">回答者画面（index.html）ヘッダ画像URL</label>
-            <div class="inline-select-row">
-              <input
-                id="headerImageUrlInput"
-                type="text"
-                placeholder="https://example.com/banner.png または assets/header.png"
-                autocomplete="off"
-                oninput="markHeaderImageDirty(true)"
-              />
-              <div style="display:flex;gap:6px;">
-                <button type="button" class="btn btn-sky btn-sm" onclick="applyHeaderImage()">ヘッダ反映</button>
-                <button type="button" class="btn btn-gray btn-sm" onclick="clearHeaderImage()">解除</button>
+            <!-- index.html ヘッダ画像設定 -->
+            <div class="obs-sub-box" style="margin-top:14px;">
+              <label class="lbl" for="headerImageUrlInput">回答者画面（index.html）ヘッダ画像URL</label>
+              <div class="inline-select-row">
+                <input
+                  id="headerImageUrlInput"
+                  type="text"
+                  placeholder="https://example.com/banner.png または assets/header.png"
+                  autocomplete="off"
+                  oninput="markHeaderImageDirty(true)"
+                />
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn btn-sky btn-sm" onclick="applyHeaderImage()">ヘッダ反映</button>
+                  <button type="button" class="btn btn-gray btn-sm" onclick="clearHeaderImage()">解除</button>
+                </div>
               </div>
             </div>
           </div>
@@ -1758,11 +1796,13 @@
 
         <!-- 3. 質問の作成・編集・削除（折りたたみ） -->
         <section id="questionAccordion" class="card acc-card">
-          <button type="button" class="acc-toggle" onclick="toggleAccordion()" aria-expanded="false" aria-controls="questionAccordionPanel">
-            <span style="display:flex;align-items:center;gap:8px;">
-              <span class="step-num">3</span>質問の作成・編集・削除（admin共通）
+          <button type="button" class="acc-toggle" onclick="toggleAccordion('questionAccordion')" aria-expanded="false" aria-controls="questionAccordionPanel">
+            <span class="acc-toggle-left">
+              <span class="step-num">3</span><span>質問の作成・編集・削除（admin共通）</span>
             </span>
-            <span class="acc-arrow">▼</span>
+            <span class="acc-toggle-right">
+              <span class="acc-arrow">▼</span>
+            </span>
           </button>
 
           <div id="questionAccordionPanel" class="acc-body" onfocusin="markEditing(true)">
@@ -1819,61 +1859,78 @@
 
       <!-- 右カラム：現在の状態＋リアルタイム集計（統合カード）＋投票ログ・履歴 -->
       <div class="column-stack monitor-column">
-        <section id="liveMonitorCard" class="card live-card" data-theme="dark">
-          <div class="card-header">
-            <h2 class="card-title">現在の配信状態・リアルタイム集計</h2>
-            <span id="liveTimerLabel" class="timer-badge"></span>
+        <section id="liveMonitorCard" class="card live-card acc-card open" data-theme="dark">
+          <button type="button" class="acc-toggle" onclick="toggleAccordion('liveMonitorCard')" aria-expanded="true" aria-controls="liveMonitorPanel">
+            <span class="acc-toggle-left">
+              <span>現在の配信状態・リアルタイム集計</span>
+            </span>
+            <span class="acc-toggle-right">
+              <span id="liveTimerLabel" class="timer-badge"></span>
+              <span class="acc-arrow">▼</span>
+            </span>
+          </button>
+
+          <div id="liveMonitorPanel" class="acc-body">
+            <div class="live-status-row">
+              <span id="liveStatusBadge" class="state-pill waiting">待機中</span>
+              <span id="liveVotesLabel" class="live-metrics">総票数: 0 票</span>
+            </div>
+        
+            <div class="live-question-box">
+              <div id="liveQuestionMeta" class="live-q-meta">出題中の質問</div>
+              <div id="liveQuestionLabel" class="live-q-title">読み込み中...</div>
+            </div>
+        
+            <div id="compactResultNotice" class="compact-state-notice" role="status" aria-live="polite"></div>
+        
+            <hr class="live-results-divider" />
+        
+            <div class="live-results-header">
+              <h3 class="live-results-subtitle">リアルタイム集計結果</h3>
+              <button type="button" class="btn btn-red" style="padding:6px 12px;font-size:12.5px;" onclick="clearCurrentVotes('live')">票をリセット</button>
+            </div>
+            <div id="previewArea">読み込み中...</div>
           </div>
-      
-          <div class="live-status-row">
-            <span id="liveStatusBadge" class="state-pill waiting">待機中</span>
-            <span id="liveVotesLabel" class="live-metrics">総票数: 0 票</span>
-          </div>
-      
-          <div class="live-question-box">
-            <div id="liveQuestionMeta" class="live-q-meta">出題中の質問</div>
-            <div id="liveQuestionLabel" class="live-q-title">読み込み中...</div>
-          </div>
-      
-          <div id="compactResultNotice" class="compact-state-notice" role="status" aria-live="polite"></div>
-      
-          <hr class="live-results-divider" />
-      
-          <div class="live-results-header">
-            <h3 class="live-results-subtitle">リアルタイム集計結果</h3>
-            <button type="button" class="btn btn-red" style="padding:6px 12px;font-size:12.5px;" onclick="clearCurrentVotes('live')">票をリセット</button>
-          </div>
-          <div id="previewArea">読み込み中...</div>
         </section>
 
-        <section class="card">
-          <div class="card-header">
-            <h2 class="card-title">投票ログ・履歴管理</h2>
-            <button type="button" class="btn btn-gray btn-sm" onclick="fetchVoteLogs(true)">更新</button>
-          </div>
+        <section id="logsAccordion" class="card acc-card open">
+          <button type="button" class="acc-toggle" onclick="toggleAccordion('logsAccordion')" aria-expanded="true" aria-controls="logsAccordionPanel">
+            <span class="acc-toggle-left">
+              <span>投票ログ・履歴管理</span>
+            </span>
+            <span class="acc-toggle-right">
+              <span class="acc-arrow">▼</span>
+            </span>
+          </button>
 
-          <div class="log-toolbar">
-            <select id="logQuestionFilter" onchange="renderVoteLogsTable()">
-              <option value="__ALL__">すべての質問</option>
-            </select>
-            <input
-              id="logSearchInput"
-              type="text"
-              placeholder="回答者ID・選択肢・時刻で検索"
-              oninput="renderVoteLogsTable()"
-            />
-          </div>
-
-          <div class="log-actions-row">
-            <span id="logCountSummary" class="log-summary-txt">0 件表示</span>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;">
-              <button type="button" class="copy-btn" onclick="exportLogsCsv()">CSV出力</button>
-              <button type="button" class="btn btn-red btn-sm" onclick="clearCurrentVotes('selected')">選択質問の票をリセット</button>
+          <div id="logsAccordionPanel" class="acc-body">
+            <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+              <button type="button" class="btn btn-gray btn-sm" onclick="fetchVoteLogs(true)">更新</button>
             </div>
-          </div>
 
-          <div id="voteLogContainer" class="log-table-wrap">
-            <div class="log-empty-box">投票ログを読み込み中...</div>
+            <div class="log-toolbar">
+              <select id="logQuestionFilter" onchange="renderVoteLogsTable()">
+                <option value="__ALL__">すべての質問</option>
+              </select>
+              <input
+                id="logSearchInput"
+                type="text"
+                placeholder="回答者ID・選択肢・時刻で検索"
+                oninput="renderVoteLogsTable()"
+              />
+            </div>
+
+            <div class="log-actions-row">
+              <span id="logCountSummary" class="log-summary-txt">0 件表示</span>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" class="copy-btn" onclick="exportLogsCsv()">CSV出力</button>
+                <button type="button" class="btn btn-red btn-sm" onclick="clearCurrentVotes('selected')">選択質問の票をリセット</button>
+              </div>
+            </div>
+
+            <div id="voteLogContainer" class="log-table-wrap">
+              <div class="log-empty-box">投票ログを読み込み中...</div>
+            </div>
           </div>
         </section>
       </div>
@@ -2301,6 +2358,40 @@
     const ROOM_HISTORY_KEY = 'stream_poll_recent_rooms';
     const ROOM_NAMES_CACHE_KEY = 'stream_poll_room_names_v1';
     const ADMIN_ACCOUNTS_CACHE_KEY = 'stream_poll_admin_accounts_v1';
+    const ACCORDION_STATE_KEY = 'stream_poll_accordion_state_v1';
+
+    const DEFAULT_ACCORDION_STATES = {
+      controlAccordion: true,
+      obsAccordion: true,
+      questionAccordion: false,
+      liveMonitorCard: true,
+      logsAccordion: true
+    };
+
+    function loadAccordionStates() {
+      try {
+        const raw = localStorage.getItem(ACCORDION_STATE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return { ...DEFAULT_ACCORDION_STATES, ...(parsed && typeof parsed === 'object' ? parsed : {}) };
+      } catch (e) {
+        return { ...DEFAULT_ACCORDION_STATES };
+      }
+    }
+
+    function saveAccordionState(cardId, isOpen) {
+      const states = loadAccordionStates();
+      states[cardId] = Boolean(isOpen);
+      try {
+        localStorage.setItem(ACCORDION_STATE_KEY, JSON.stringify(states));
+      } catch (e) {}
+    }
+
+    function applySavedAccordionStates() {
+      const states = loadAccordionStates();
+      Object.keys(DEFAULT_ACCORDION_STATES).forEach((cardId) => {
+        toggleAccordion(cardId, Boolean(states[cardId]));
+      });
+    }
 
     function resolveInitialAdminId() {
       try {
@@ -3332,7 +3423,7 @@
       if (!modal) return;
       updateModalAdminHeader();
       renderAdminAccountsTable();
-      clearRestoreAdminInputs(); // ← ここで復元用の入力欄・候補一覧・ステータスメッセージを初期化
+      clearRestoreAdminInputs();
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
       fetchRegisteredAdmins(false);
@@ -4145,6 +4236,7 @@
     });
 
     document.addEventListener('DOMContentLoaded', () => {
+      applySavedAccordionStates();
       roomNameMap = loadCachedRoomNames();
       currentRoomName = roomNameMap[ROOM_ID] || '';
       mergeAdminAccounts([{ adminId: ADMIN_ID }]);
@@ -4196,16 +4288,34 @@
       );
     }
 
-    function toggleAccordion(forceOpen) {
-      const card = document.getElementById('questionAccordion');
-      const btn = card.querySelector('.acc-toggle');
-      const nextOpen = typeof forceOpen === 'boolean' ? forceOpen : !card.classList.contains('open');
-      card.classList.toggle('open', nextOpen);
-      btn.setAttribute('aria-expanded', String(nextOpen));
-      if (!nextOpen) {
-        markEditing(false);
+    function toggleAccordion(targetCardOrForce, forceOpen) {
+      let cardId = 'questionAccordion';
+      let nextOpen;
+
+      if (typeof targetCardOrForce === 'string') {
+        cardId = targetCardOrForce;
+        const cardEl = document.getElementById(cardId);
+        nextOpen = typeof forceOpen === 'boolean' ? forceOpen : (cardEl ? !cardEl.classList.contains('open') : true);
       } else {
-        updateQuestionEditorLockState();
+        const cardEl = document.getElementById(cardId);
+        nextOpen = typeof targetCardOrForce === 'boolean' ? targetCardOrForce : (cardEl ? !cardEl.classList.contains('open') : true);
+      }
+
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      const btn = card.querySelector('.acc-toggle');
+      card.classList.toggle('open', nextOpen);
+      if (btn) {
+        btn.setAttribute('aria-expanded', String(nextOpen));
+      }
+      saveAccordionState(cardId, nextOpen);
+
+      if (cardId === 'questionAccordion') {
+        if (!nextOpen) {
+          markEditing(false);
+        } else {
+          updateQuestionEditorLockState();
+        }
       }
     }
 
